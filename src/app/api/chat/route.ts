@@ -2,9 +2,9 @@ import { buildPrompt } from "@/lib/prompt";
 import { getGroqClient, getGeminiClient } from "@/lib/ai";
 import type { BearMode } from "@/lib/modes";
 
-const ALLOWED_ORIGINS = {
-  
-}
+const ALLOWED_ORIGINS = [
+  "https://reketino.no",
+]
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
