@@ -5,7 +5,7 @@ import type { BearMode } from "@/lib/modes";
 const ALLOWED_ORIGINS = [
   "https://reketino.no",
   "https://www.reketino.no",
-  
+  "http://localhost:3000",
 ]
 
 const corsHeaders = {
