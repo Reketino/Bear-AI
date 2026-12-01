@@ -6,7 +6,7 @@ const ALLOWED_ORIGINS = [
   "https://reketino.no",
   "https://www.reketino.no",
   "http://localhost:3000",
-  "http://localhost:3000",
+  "http://127.0.0.1:3000",
 ]
 
 const CORS_METHODS = "POST, OPTIONS";
