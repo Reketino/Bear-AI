@@ -7,7 +7,7 @@ const ALLOWED_ORIGINS = [
   "https://www.reketino.no",
   "http://localhost:3000",
   "http://127.0.0.1:3000",
-]
+];
 
 const CORS_METHODS = "POST, OPTIONS";
 const CORS_HEADERS = "Content-Type";
@@ -50,39 +50,39 @@ class EmptyProviderResponseError extends Error {
   }
 }
 
- function isAllowedOrigin(origin: string): boolean {
-    return ALLOWED_ORIGINS.includes(origin);
+function isAllowedOrigin(origin: string): boolean {
+  return ALLOWED_ORIGINS.includes(origin);
+}
+
+function getCorsHeaders(origin: string | null): HeadersInit {
+  const headers: HeadersInit = {
+    "Access-Control-Allow-Methods": CORS_METHODS,
+    "Access-Control-Allow-Headers": CORS_HEADERS,
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+
+  if (origin && isAllowedOrigin(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
   }
 
-  function getCorsHeaders(origin: string | null): HeadersInit {
-    const headers: HeadersInit = {
-      "Access-Control-Allow-Methods": CORS_METHODS,
-      "Access-Control-Allow-Headers": CORS_HEADERS,
-      "Access-Control-Max-Age": "86400",
-      Vary: "Origin",
-    };
+  return headers;
+}
 
-    if (origin && isAllowedOrigin(origin)) {
-      headers["Access-Control-Allow-Origin"] = origin;
-    }
-
-    return headers;
-  }
-  
-  function jsonResponse(
-    data: { answer: string },
-    status: number,
-    origin: string | null,
-  ) {
-    return new Response(JSON.stringify(data), {
-      status,
-      headers: {
-        ...getCorsHeaders(origin),
-        "Content-Type": "application/json",
-        "Cache-Control": "no-store",
-      },
-    });
-  }
+function jsonResponse(
+  data: { answer: string },
+  status: number,
+  origin: string | null,
+) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      ...getCorsHeaders(origin),
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    },
+  });
+}
 
 function shouldFallbackToGemini(error: unknown): boolean {
   if (error instanceof EmptyProviderResponseError) {
@@ -175,8 +175,8 @@ async function generateAnswer(prompt: string): Promise<string> {
 }
 
 export function OPTIONS(req: Request) {
-  const origin = req.headers.get("origin")
-  
+  const origin = req.headers.get("origin");
+
   return new Response(null, {
     status: 204,
     headers: getCorsHeaders(origin),
