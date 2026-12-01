@@ -183,7 +183,7 @@ export async function OPTIONS(req: Request) {
 
 export async function POST(req: Request) {
   const origin = req.headers.get("origin");
-  
+
   try {
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -203,6 +203,7 @@ export async function POST(req: Request) {
             answer: "🐻 BearAI is out of breath. Give him a moment!",
           },
           429,
+          origin,
         );
       }
 
