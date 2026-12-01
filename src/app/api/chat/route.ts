@@ -177,7 +177,7 @@ async function generateAnswer(prompt: string): Promise<string> {
 export async function OPTIONS(req: Request) {
   return new Response(null, {
     status: 204,
-    headers: corsHeaders,
+    headers: getCorsHeaders(origin),
   });
 }
 
