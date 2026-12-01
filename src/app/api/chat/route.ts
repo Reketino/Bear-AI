@@ -235,6 +235,7 @@ export async function POST(req: Request) {
           answer: "That's a little too much for BearAI! Keep it shorter.",
         },
         400,
+        origin,
       );
     }
 
