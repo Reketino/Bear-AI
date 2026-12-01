@@ -225,6 +225,7 @@ export async function POST(req: Request) {
           answer: "No question for BearAI provided.",
         },
         400,
+        origin,
       );
     }
 
