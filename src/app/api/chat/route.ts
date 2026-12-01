@@ -60,9 +60,15 @@ class EmptyProviderResponseError extends Error {
       "Access-Control-Allow-Headers": CORS_HEADERS,
       "Access-Control-Max-Age": "86400",
       Vary: "Origin",
-    }
-  }
+    };
 
+    if (origin && isAllowedOrigin(origin)) {
+      headers["Access-Control-Allow-Origin"] = origin;
+    }
+
+    return headers;
+  }
+  
 function shouldFallbackToGemini(error: unknown): boolean {
   if (error instanceof EmptyProviderResponseError) {
     return true;
