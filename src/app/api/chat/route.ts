@@ -182,6 +182,8 @@ export async function OPTIONS(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const origin = req.headers.get("origin");
+  
   try {
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
