@@ -69,12 +69,25 @@ class EmptyProviderResponseError extends Error {
     return headers;
   }
   
+  function jsonResponse(
+    data: { answer: string },
+    status: number,
+    origin: string | null,
+  ) {
+    return new Response(JSON.stringify(data), {
+      status,
+      headers: {
+        ...getCorsHeaders(origin),
+        "Content-Type": "application/json",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
 function shouldFallbackToGemini(error: unknown): boolean {
   if (error instanceof EmptyProviderResponseError) {
     return true;
   }
-
- 
 
   if (typeof error === "object" && error !== null && "status" in error) {
     const status = error.status;
