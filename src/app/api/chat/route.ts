@@ -55,6 +55,15 @@ class EmptyProviderResponseError extends Error {
     return ALLOWED_ORIGINS.includes(origin);
   }
 
+  function getCorsHeaders(origin: string | null): HeadersInit {
+    const headers: HeadersInit = {
+      "Access-Control-Allow-Methods": CORS_METHODS,
+      "Access-Control-Allow-Headers": CORS_HEADERS,
+      "Access-Control-Max-Age": "86400",
+      Vary: "Origin",
+    }
+  }
+
 function shouldFallbackToGemini(error: unknown): boolean {
   if (error instanceof EmptyProviderResponseError) {
     return true;
