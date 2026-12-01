@@ -11,6 +11,7 @@ const ALLOWED_ORIGINS = [
 
 const CORS_METHODS = "POST, OPTIONS";
 const CORS_HEADERS = "Content-Type";
+
 type RateEntry = {
   count: number;
   lastReset: number;
