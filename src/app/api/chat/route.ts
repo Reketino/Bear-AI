@@ -267,6 +267,7 @@ export async function POST(req: Request) {
           answer: "🐻 BearAI needs a short break. Try again soon!",
         },
         429,
+        origin,
       );
     }
 
