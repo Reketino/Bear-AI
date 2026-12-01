@@ -51,10 +51,16 @@ class EmptyProviderResponseError extends Error {
   }
 }
 
+ function isAllowedOrigin(origin: string): boolean {
+    return ALLOWED_ORIGINS.includes(origin);
+  }
+
 function shouldFallbackToGemini(error: unknown): boolean {
   if (error instanceof EmptyProviderResponseError) {
     return true;
   }
+
+ 
 
   if (typeof error === "object" && error !== null && "status" in error) {
     const status = error.status;
