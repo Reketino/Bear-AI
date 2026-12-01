@@ -6,13 +6,12 @@ const ALLOWED_ORIGINS = [
   "https://reketino.no",
   "https://www.reketino.no",
   "http://localhost:3000",
+  "http://localhost:3000",
 ]
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+const CORS_METHODS = "POST, OPTIONS"
+
+
 
 type RateEntry = {
   count: number;
