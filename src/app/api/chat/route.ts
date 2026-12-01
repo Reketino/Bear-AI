@@ -243,7 +243,7 @@ export async function POST(req: Request) {
 
     const answer = await generateAnswer(prompt);
 
-    return jsonResponse({ answer }, 200);
+    return jsonResponse({ answer }, 200, origin);
   } catch (error) {
     if (error instanceof AllProvidersFailedError) {
       return jsonResponse(
