@@ -252,6 +252,7 @@ export async function POST(req: Request) {
             "🐻 Both of BearAI's AI providers are temporarily unavailable. Please try again soon!",
         },
         503,
+        origin,
       );
     }
 
