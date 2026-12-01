@@ -9,10 +9,8 @@ const ALLOWED_ORIGINS = [
   "http://localhost:3000",
 ]
 
-const CORS_METHODS = "POST, OPTIONS"
-
-
-
+const CORS_METHODS = "POST, OPTIONS";
+const CORS_HEADERS = "Content-Type";
 type RateEntry = {
   count: number;
   lastReset: number;
