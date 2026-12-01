@@ -6,13 +6,11 @@ const ALLOWED_ORIGINS = [
   "https://reketino.no",
   "https://www.reketino.no",
   "http://localhost:3000",
-]
+  "http://127.0.0.1:3000",
+];
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+const CORS_METHODS = "POST, OPTIONS";
+const CORS_HEADERS = "Content-Type";
 
 type RateEntry = {
   count: number;
@@ -52,11 +50,34 @@ class EmptyProviderResponseError extends Error {
   }
 }
 
-function jsonResponse(data: { answer: string }, status: number) {
+function isAllowedOrigin(origin: string): boolean {
+  return ALLOWED_ORIGINS.includes(origin);
+}
+
+function getCorsHeaders(origin: string | null): HeadersInit {
+  const headers: HeadersInit = {
+    "Access-Control-Allow-Methods": CORS_METHODS,
+    "Access-Control-Allow-Headers": CORS_HEADERS,
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+
+  if (origin && isAllowedOrigin(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+
+  return headers;
+}
+
+function jsonResponse(
+  data: { answer: string },
+  status: number,
+  origin: string | null,
+) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
-      ...corsHeaders,
+      ...getCorsHeaders(origin),
       "Content-Type": "application/json",
       "Cache-Control": "no-store",
     },
@@ -153,14 +174,18 @@ async function generateAnswer(prompt: string): Promise<string> {
   }
 }
 
-export async function OPTIONS() {
+export function OPTIONS(req: Request) {
+  const origin = req.headers.get("origin");
+
   return new Response(null, {
     status: 204,
-    headers: corsHeaders,
+    headers: getCorsHeaders(origin),
   });
 }
 
 export async function POST(req: Request) {
+  const origin = req.headers.get("origin");
+
   try {
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -180,6 +205,7 @@ export async function POST(req: Request) {
             answer: "🐻 BearAI is out of breath. Give him a moment!",
           },
           429,
+          origin,
         );
       }
 
@@ -201,6 +227,7 @@ export async function POST(req: Request) {
           answer: "No question for BearAI provided.",
         },
         400,
+        origin,
       );
     }
 
@@ -210,6 +237,7 @@ export async function POST(req: Request) {
           answer: "That's a little too much for BearAI! Keep it shorter.",
         },
         400,
+        origin,
       );
     }
 
@@ -217,7 +245,7 @@ export async function POST(req: Request) {
 
     const answer = await generateAnswer(prompt);
 
-    return jsonResponse({ answer }, 200);
+    return jsonResponse({ answer }, 200, origin);
   } catch (error) {
     if (error instanceof AllProvidersFailedError) {
       return jsonResponse(
@@ -226,6 +254,7 @@ export async function POST(req: Request) {
             "🐻 Both of BearAI's AI providers are temporarily unavailable. Please try again soon!",
         },
         503,
+        origin,
       );
     }
 
@@ -240,6 +269,7 @@ export async function POST(req: Request) {
           answer: "🐻 BearAI needs a short break. Try again soon!",
         },
         429,
+        origin,
       );
     }
 
@@ -250,6 +280,7 @@ export async function POST(req: Request) {
         answer: "Something went wrong. BearAI will be back shortly!",
       },
       500,
+      origin,
     );
   }
 }
