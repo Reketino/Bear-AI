@@ -278,6 +278,7 @@ export async function POST(req: Request) {
         answer: "Something went wrong. BearAI will be back shortly!",
       },
       500,
+      origin,
     );
   }
 }
