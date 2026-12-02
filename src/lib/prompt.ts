@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { BearMode, MODE_PRESETS } from "./modes";
+import { MODE_PRESETS, type BearMode } from "./modes";
 
 function readSafe(file: string) {
   try {
