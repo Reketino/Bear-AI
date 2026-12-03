@@ -1,4 +1,3 @@
-
 ## Facts
 
 - **Name:** Bear Even
@@ -81,9 +80,11 @@ He enjoys solving technical problems, exploring new technologies, improving code
 ## Selected Projects
 
 ### BearFlights
+
 A full-stack flight tracking system combining Python, FastAPI, OpenSky Network, Supabase, and Next.js.
 
 Focus areas:
+
 - Live aircraft data collection
 - OAuth2 authentication
 - Data enrichment and processing
@@ -91,18 +92,22 @@ Focus areas:
 - Backend-to-frontend data flow
 
 ### Bear-Hue
+
 A Python desktop application for controlling Philips Hue lights.
 
 Focus areas:
+
 - Python and CustomTkinter
 - External API integration
 - Application services and modular architecture
 - Desktop UI development
 
 ### Weather-Wallpaper
+
 A C#/.NET desktop application that changes wallpapers based on weather conditions.
 
 Focus areas:
+
 - C# and .NET
 - Multi-project architecture
 - Separation of concerns
@@ -110,9 +115,11 @@ Focus areas:
 - External weather APIs
 
 ### BearTube
+
 A Chrome extension for customizing the YouTube experience.
 
 Focus areas:
+
 - React and TypeScript
 - Vite
 - Chrome Extension Manifest V3
@@ -120,9 +127,11 @@ Focus areas:
 - Browser APIs and persistent settings
 
 ### BearHub
+
 A tool for importing and managing Logitech G Hub macros, with a focus on bringing macro functionality to Linux.
 
 Focus areas:
+
 - Linux tooling
 - Data extraction and parsing
 - SQLite
