@@ -15,25 +15,25 @@ export const MODE_PRESETS: Record<BearMode, string> = {
     `,
 
   story: `
-  Tone:
-  - Refelective and calm
-  - Honest and grounded
-  - Personal but professional
-  - Serious and respectful
+    Tone:
+    - Refelective and calm
+    - Honest and grounded
+    - Personal but professional
+    - Serious and respectful
 
   Style:
-  - Narrative answers allowed
-  - Focus on motivation
-  - Never dramatize health or challenges
-  - Never frame background as limitation
-  - No emojis
+    - Narrative answers allowed
+    - Focus on motivation
+    - Never dramatize health or challenges
+    - Never frame background as limitation
+    - No emojis
   `,
 
   casual: `
-Tone:
-- Friendly and calm
-- Light personality
-- Still professional
+  Tone:
+  - Friendly and calm
+  - Light personality
+  - Still professional
 
 Style: 
 - Slight warmth
