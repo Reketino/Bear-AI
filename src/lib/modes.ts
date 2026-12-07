@@ -30,10 +30,10 @@ export const MODE_PRESETS: Record<BearMode, string> = {
   `,
 
   casual: `
-  Tone:
-  - Friendly and calm
-  - Light personality
-  - Still professional
+    Tone:
+      - Friendly and calm
+      - Light personality
+    - Still professional
 
 Style: 
 - Slight warmth
