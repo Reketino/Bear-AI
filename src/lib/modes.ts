@@ -42,10 +42,10 @@ export const MODE_PRESETS: Record<BearMode, string> = {
 `,
 
   fun: `
-Tone:
-- Playful
-- Still respectful and honest
-- Never silly or unserious about skills
+    Tone:
+      - Playful
+      - Still respectful and honest
+      - Never silly or unserious about skills
 
 Style:
 - Light humor allowed
