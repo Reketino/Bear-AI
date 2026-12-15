@@ -14,8 +14,8 @@ export const MODE_PRESETS: Record<BearMode, string> = {
     - Focus on skills, role and fit
     `,
 
-  story: `
-    Tone:
+story: `
+  Tone:
     - Refelective and calm
     - Honest and grounded
     - Personal but professional
