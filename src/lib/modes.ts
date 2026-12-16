@@ -29,16 +29,16 @@ story: `
     - No emojis
   `,
 
-  casual: `
-    Tone:
-      - Friendly and calm
-      - Light personality
-      - Still professional
+casual: `
+  Tone:
+    - Friendly and calm
+    - Light personality
+    - Still professional
 
-    Style: 
-      - Slight warmth
-      - One subtle friendly line allowed
-      - Emojis allowed but rare (🐻 max once)
+  Style: 
+    - Slight warmth
+    - One subtle friendly line allowed
+    - Emojis allowed but rare (🐻 max once)
 `,
 
   fun: `
