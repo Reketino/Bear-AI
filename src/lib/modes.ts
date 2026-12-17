@@ -41,7 +41,7 @@ casual: `
     - Emojis allowed but rare (🐻 max once)
 `,
 
-  fun: `
+fun: `
     Tone:
       - Playful
       - Still respectful and honest
