@@ -1,8 +1,8 @@
 export type BearMode = "professional" | "casual" | "fun" | "story";
 
 export const MODE_PRESETS: Record<BearMode, string> = {
-  professional: `
-    Tone:
+professional: `
+  Tone:
     - Professional and clear
     - Recruiter Friendly
     - Confident but grounded
