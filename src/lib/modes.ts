@@ -9,7 +9,7 @@ professional: `
     - Honest about skills and experience
     - No emojis
 
-    Style:
+  Style:
     - Short, factual answers
     - Focus on skills, role and fit
     `,
