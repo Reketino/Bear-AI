@@ -201,9 +201,7 @@ export async function POST(req: Request) {
     } else {
       if (entry.count >= MAX_REQUESTS) {
         return jsonResponse(
-          {
-            answer: "🐻 BearAI is out of breath. Give him a moment!",
-          },
+          {answer: "🐻 BearAI is out of breath. Give him a moment!"},
           429,
           origin,
         );
