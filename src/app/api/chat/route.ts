@@ -221,9 +221,7 @@ export async function POST(req: Request) {
 
     if (!question) {
       return jsonResponse(
-        {
-          answer: "No question for BearAI provided.",
-        },
+        {answer: "No question for BearAI provided."},
         400,
         origin,
       );
