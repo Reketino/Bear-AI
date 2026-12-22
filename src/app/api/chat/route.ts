@@ -229,9 +229,7 @@ export async function POST(req: Request) {
 
     if (question.length > MAX_QUESTION_LENGTH) {
       return jsonResponse(
-        {
-          answer: "That's a little too much for BearAI! Keep it shorter.",
-        },
+        {answer: "That's a little too much for BearAI! Keep it shorter."},
         400,
         origin,
       );
