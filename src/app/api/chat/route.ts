@@ -243,10 +243,7 @@ export async function POST(req: Request) {
   } catch (error) {
     if (error instanceof AllProvidersFailedError) {
       return jsonResponse(
-        {
-          answer:
-            "🐻 Both of BearAI's AI providers are temporarily unavailable. Please try again soon!",
-        },
+        {answer: "🐻 Both of BearAI's AI providers are temporarily unavailable. Please try again soon!"},
         503,
         origin,
       );
