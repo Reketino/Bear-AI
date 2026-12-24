@@ -256,9 +256,7 @@ export async function POST(req: Request) {
       error.status === 429
     ) {
       return jsonResponse(
-        {
-          answer: "🐻 BearAI needs a short break. Try again soon!",
-        },
+        {answer: "🐻 BearAI needs a short break. Try again soon!"},
         429,
         origin,
       );
