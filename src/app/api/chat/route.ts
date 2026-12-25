@@ -265,9 +265,7 @@ export async function POST(req: Request) {
     console.error("BearAI API error:", error);
 
     return jsonResponse(
-      {
-        answer: "Something went wrong. BearAI will be back shortly!",
-      },
+      {answer: "Something went wrong. BearAI will be back shortly!"},
       500,
       origin,
     );
