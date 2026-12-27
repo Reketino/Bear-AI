@@ -42,7 +42,7 @@ casual: `
 `,
 
 fun: `
-    Tone:
+  Tone:
       - Playful
       - Still respectful and honest
       - Never silly or unserious about skills
