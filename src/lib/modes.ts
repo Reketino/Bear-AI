@@ -45,7 +45,7 @@ fun: `
   Tone:
     - Playful
     - Still respectful and honest
-      - Never silly or unserious about skills
+    - Never silly or unserious about skills
 
     Style:
       - Light humor allowed
