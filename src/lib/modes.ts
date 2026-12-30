@@ -47,7 +47,7 @@ fun: `
     - Still respectful and honest
     - Never silly or unserious about skills
 
-    Style:
+  Style:
       - Light humor allowed
       - Friendly closing line encouraged
       - Emojis allowed (🐻 or 😃)
