@@ -49,7 +49,7 @@ fun: `
 
   Style:
     - Light humor allowed
-      - Friendly closing line encouraged
+    - Friendly closing line encouraged
       - Emojis allowed (🐻 or 😃)
 `,
 };
