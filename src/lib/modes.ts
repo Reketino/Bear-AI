@@ -48,8 +48,8 @@ fun: `
     - Never silly or unserious about skills
 
   Style:
-      - Light humor allowed
-      - Friendly closing line encouraged
+    - Light humor allowed
+    - Friendly closing line encouraged
       - Emojis allowed (🐻 or 😃)
 `,
 };
